@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Название] — стоматология в [Город]</title>
+  <meta name="description" content="[Название] — стоматологическая клиника в [Город]. Лечение, имплантация, протезирование. Запись онлайн.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+</head>
+<body x-data="{ menu:false, lightbox:null }">
+
+<!-- ========== NAV ========== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="#" class="logo">
+      <span class="logo__icon">✚</span>
+      [Название]
+    </a>
+
+    <nav class="nav__links" :class="{ 'is-open': menu }" @click="menu=false">
+      <a href="#services">Услуги</a>
+      <a href="#doctors">Врачи</a>
+      <a href="#gallery">Работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#booking">Запись</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a href="tel:+70000000000" class="nav__phone">+7 (000) 000-00-00</a>
+      <a href="#booking" class="btn btn--sm">Записаться</a>
+      <button class="burger" @click="menu=!menu" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <span class="eyebrow">🦷 Стоматология в [Город]</span>
+      <h1>Лечим зубы <br>без страха и боли</h1>
+      <p class="lead">
+        [Современная стоматология в [Город]: лечение, имплантация, протезирование,
+        эстетика. Работаем с 20XX года. Более X 000 довольных пациентов.]
+      </p>
+      <div class="hero__cta">
+        <a href="#booking" class="btn btn--lg">Записаться на консультацию</a>
+        <a href="#services" class="btn btn--ghost btn--lg">Услуги и цены</a>
+      </div>
+      <ul class="hero__bullets">
+        <li><span>✓</span> Лечение под микроскопом</li>
+        <li><span>✓</span> Гарантия на все работы до 5 лет</li>
+        <li><span>✓</span> Первая консультация — бесплатно</li>
+      </ul>
+    </div>
+    <div class="hero__media">
+      <div class="ph ph--hero">ФОТО: кабинет / врач</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRUST STRIP ========== -->
+<div class="strip">
+  <div class="container strip__inner">
+    <div class="strip__item">
+      <strong>12+</strong>
+      <span>лет на рынке</span>
+    </div>
+    <div class="strip__item">
+      <strong>8 500+</strong>
+      <span>пациентов</span>
+    </div>
+    <div class="strip__item">
+      <strong>4.9★</strong>
+      <span>рейтинг на Яндекс.Картах</span>
+    </div>
+    <div class="strip__item">
+      <strong>5 лет</strong>
+      <span>гарантия на работы</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADVANTAGES ========== -->
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">Почему пациенты выбирают нас</h2>
+    <p class="section__sub">Мы не просто лечим зубы — мы делаем визит к стоматологу спокойным и предсказуемым.</p>
+
+    <div class="grid grid--3">
+      <div class="card">
+        <div class="card__icon">🔬</div>
+        <h3>Современное оборудование</h3>
+        <p>[Микроскоп, КТ, цифровые слепки. Лечим точно и без «на глазок».]</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">💉</div>
+        <h3>Без боли</h3>
+        <p>[Современная анестезия, седация по показаниям. Даже сложные случаи — комфортно.]</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">🛡</div>
+        <h3>Гарантия</h3>
+        <p>[Письменная гарантия до 5 лет на все виды работ. Без сносок и «мелкого шрифта».]</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">🧴</div>
+        <h3>Стерильность</h3>
+        <p>[Трёхуровневая стерилизация, одноразовые материалы. Всё по протоколу.]</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">💰</div>
+        <h3>Честные цены</h3>
+        <p>[Стоимость озвучиваем до начала лечения. Никаких «плюс ещё вот это».]</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">📅</div>
+        <h3>Удобно</h3>
+        <p>[Работаем ежедневно, приём до 21:00. Можно записаться онлайн за минуту.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="section section--alt" id="services">
+  <div class="container">
+    <h2 class="section__title">Услуги и цены</h2>
+    <p class="section__sub">Окончательная стоимость озвучивается на консультации после осмотра. Первый приём — бесплатно.</p>
+
+    <div class="services">
+      <div class="service">
+        <div class="service__head">
+          <h3>Терапия</h3>
+          <span class="service__price">от 3 500 ₽</span>
+        </div>
+        <ul class="service__list">
+          <li>Лечение кариеса</li>
+          <li>Лечение каналов под микроскопом</li>
+          <li>Пломбы из светокомпозита</li>
+          <li>Профгигиена и полировка</li>
+        </ul>
+      </div>
+
+      <div class="service">
+        <div class="service__head">
+          <h3>Имплантация</h3>
+          <span class="service__price">от 35 000 ₽</span>
+        </div>
+        <ul class="service__list">
+          <li>Импланты Straumann, Astra, Osstem</li>
+          <li>Одноэтапная имплантация</li>
+          <li>All-on-4 / All-on-6</li>
+          <li>Пожизненная гарантия на имплант</li>
+        </ul>
+      </div>
+
+      <div class="service">
+        <div class="service__head">
+          <h3>Протезирование</h3>
+          <span class="service__price">от 18 000 ₽</span>
+        </div>
+        <ul class="service__list">
+          <li>Коронки (металлокерамика, цирконий)</li>
+          <li>Виниры</li>
+          <li>Съёмные протезы</li>
+          <li>Бюгельные протезы</li>
+        </ul>
+      </div>
+
+      <div class="service">
+        <div class="service__head">
+          <h3>Ортодонтия</h3>
+          <span class="service__price">от 120 000 ₽</span>
+        </div>
+        <ul class="service__list">
+          <li>Брекет-системы</li>
+          <li>Элайнеры</li>
+          <li>Ретейнеры</li>
+          <li>Исправление прикуса у взрослых</li>
+        </ul>
+      </div>
+
+      <div class="service service--hit">
+        <span class="service__badge">Хит</span>
+        <div class="service__head">
+          <h3>Эстетика</h3>
+          <span class="service__price">от 8 000 ₽</span>
+        </div>
+        <ul class="service__list">
+          <li>Отбеливание ZOOM 4</li>
+          <li>Виниры и ультраниры</li>
+          <li>Художественная реставрация</li>
+          <li>Комплексное преображение улыбки</li>
+        </ul>
+      </div>
+
+      <div class="service">
+        <div class="service__head">
+          <h3>Детская стоматология</h3>
+          <span class="service__price">от 2 500 ₽</span>
+        </div>
+        <ul class="service__list">
+          <li>Адаптационный приём</li>
+          <li>Лечение молочных зубов</li>
+          <li>Серебрение, герметизация</li>
+          <li>Лечение под наркозом</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DOCTORS ========== -->
+<section class="section" id="doctors">
+  <div class="container">
+    <h2 class="section__title">Наши врачи</h2>
+    <p class="section__sub">Специалисты с опытом от 8 лет. Каждый — с профильной специализацией и реальными работами.</p>
+
+    <div class="grid grid--3">
+      <div class="doctor">
+        <div class="ph ph--doctor">ФОТО</div>
+        <h3>[Имя Отчество]</h3>
+        <div class="doctor__role">Терапевт · ортопед</div>
+        <p>[Стаж 12 лет. Специализация: лечение каналов под микроскопом, эстетическая реставрация.]</p>
+      </div>
+      <div class="doctor">
+        <div class="ph ph--doctor">ФОТО</div>
+        <h3>[Имя Отчество]</h3>
+        <div class="doctor__role">Хирург · имплантолог</div>
+        <p>[Стаж 15 лет. 3 000+ установленных имплантов. Работает с All-on-4/6.]</p>
+      </div>
+      <div class="doctor">
+        <div class="ph ph--doctor">ФОТО</div>
+        <h3>[Имя Отчество]</h3>
+        <div class="doctor__role">Ортодонт</div>
+        <p>[Стаж 10 лет. Брекеты и элайнеры, исправление прикуса у взрослых и детей.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY (before / after) ========== -->
+<section class="section section--alt" id="gallery">
+  <div class="container">
+    <h2 class="section__title">Примеры работ</h2>
+    <p class="section__sub">Реальные кейсы наших пациентов. Публикуем с согласия.</p>
+
+    <div class="gallery">
+      <div class="case" @click="lightbox='Кейс 1 — до / после'">
+        <div class="case__img">
+          <span class="case__label">До</span>
+          <div class="ph ph--case">ФОТО</div>
+        </div>
+        <div class="case__img">
+          <span class="case__label case__label--after">После</span>
+          <div class="ph ph--case">ФОТО</div>
+        </div>
+        <div class="case__desc">
+          <strong>Реставрация улыбки</strong>
+          <span>Виниры, 8 зубов · 4 визита</span>
+        </div>
+      </div>
+      <div class="case" @click="lightbox='Кейс 2 — до / после'">
+        <div class="case__img">
+          <span class="case__label">До</span>
+          <div class="ph ph--case">ФОТО</div>
+        </div>
+        <div class="case__img">
+          <span class="case__label case__label--after">После</span>
+          <div class="ph ph--case">ФОТО</div>
+        </div>
+        <div class="case__desc">
+          <strong>Имплантация All-on-4</strong>
+          <span>Верхняя челюсть · 5 дней</span>
+        </div>
+      </div>
+      <div class="case" @click="lightbox='Кейс 3 — до / после'">
+        <div class="case__img">
+          <span class="case__label">До</span>
+          <div class="ph ph--case">ФОТО</div>
+        </div>
+        <div class="case__img">
+          <span class="case__label case__label--after">После</span>
+          <div class="ph ph--case">ФОТО</div>
+        </div>
+        <div class="case__desc">
+          <strong>Отбеливание ZOOM 4</strong>
+          <span>1 визит · 1.5 часа</span>
+        </div>
+      </div>
+      <div class="case" @click="lightbox='Кейс 4 — до / после'">
+        <div class="case__img">
+          <span class="case__label">До</span>
+          <div class="ph ph--case">ФОТО</div>
+        </div>
+        <div class="case__img">
+          <span class="case__label case__label--after">После</span>
+          <div class="ph ph--case">ФОТО</div>
+        </div>
+        <div class="case__desc">
+          <strong>Брекеты Damon</strong>
+          <span>Курс 1.5 года · взрослый пациент</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" x-show="lightbox" x-transition @click="lightbox=null" x-cloak>
+    <div class="lightbox__inner" @click.stop>
+      <span class="lightbox__text" x-text="lightbox"></span>
+      <small>Здесь будет фото «до / после» в полном размере</small>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REVIEWS ========== -->
+<section class="section" id="reviews">
+  <div class="container">
+    <h2 class="section__title">Отзывы пациентов</h2>
+    <p class="section__sub">[4.9 из 5 на Яндекс.Картах — 200+ отзывов. Нам доверяют и рекомендуют друзьям.]</p>
+
+    <div class="grid grid--3">
+      <div class="review">
+        <div class="review__stars">★★★★★</div>
+        <p class="review__text">«[Лечил каналы у [Имя]. Всё прошло спокойно, без боли. Объяснили каждый шаг, показали на снимках, что и как. Впервые вышел из стоматологии без стресса.]»</p>
+        <div class="review__author">— [Имя], [дата]</div>
+      </div>
+      <div class="review">
+        <div class="review__stars">★★★★★</div>
+        <p class="review__text">«[Поставили 4 импланта. Через полгода — как свои. Отдельное спасибо за честный расчёт стоимости: сколько сказали, столько и заплатила.]»</p>
+        <div class="review__author">— [Имя], [дата]</div>
+      </div>
+      <div class="review">
+        <div class="review__stars">★★★★★</div>
+        <p class="review__text">«[Вожу ребёнка 6 лет. Здесь реально умеют с детьми — не пугают, объясняют, дают посмотреть инструменты. Дочь теперь сама просит "к зубному".]»</p>
+        <div class="review__author">— [Имя], [дата]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BOOKING ========== -->
+<section class="section section--alt" id="booking">
+  <div class="container booking">
+    <div class="booking__text">
+      <h2 class="section__title">Записаться</h2>
+      <p>Оставьте заявку — перезвоним в течение 15 минут, подберём удобное время и ответим на вопросы. <br><strong>Первая консультация — бесплатно.</strong></p>
+
+      <div class="contacts">
+        <a href="tel:+70000000000" class="contact">📞 +7 (000) 000-00-00</a>
+        <a href="https://t.me/username" class="contact" target="_blank">✈️ Написать в Telegram</a>
+        <a href="https://wa.me/70000000000" class="contact" target="_blank">💬 Написать в WhatsApp</a>
+        <span class="contact contact--muted">📍 [Город, ул. Примерная, 1]</span>
+        <span class="contact contact--muted">🕐 Ежедневно 09:00–21:00</span>
+      </div>
+
+      <div class="map">
+        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3AВСТАВЬ_ID&source=constructor"
+                width="100%" height="300" frameborder="0" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <form id="booking-form" class="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="ВСТАВЬ_КЛЮЧ_WEB3FORMS">
+      <input type="hidden" name="subject" value="Заявка с сайта [Название]">
+      <input type="hidden" name="from_name" value="[Название]">
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+
+      <label>
+        <span>Имя *</span>
+        <input type="text" name="name" required placeholder="Как к вам обращаться">
+      </label>
+
+      <label>
+        <span>Телефон *</span>
+        <input type="tel" name="phone" id="phone" required placeholder="+7 (___) ___-__-__">
+      </label>
+
+      <label>
+        <span>Что беспокоит / интересует</span>
+        <select name="service">
+          <option value="">— выберите —</option>
+          <option>Консультация</option>
+          <option>Лечение / терапия</option>
+          <option>Имплантация</option>
+          <option>Протезирование</option>
+          <option>Ортодонтия (брекеты/элайнеры)</option>
+          <option>Эстетика / отбеливание</option>
+          <option>Детская стоматология</option>
+          <option>Другое / уточню</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Комментарий</span>
+        <textarea name="comment" rows="3" placeholder="Удобное время, вопросы, пожелания по врачу"></textarea>
+      </label>
+
+      <button type="submit" class="btn btn--lg btn--block" id="submit-btn">Записаться</button>
+      <div class="form__msg" id="form-msg" aria-live="polite"></div>
+      <small class="form__hint">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных и политикой конфиденциальности.</small>
+    </form>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <div class="logo"><span class="logo__icon">✚</span> [Название]</div>
+      <p class="muted">[Стоматологическая клиника в Городе. Лицензия №XX-XX-XXXXXX. С 20XX года.]</p>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <p>+7 (000) 000-00-00<br>[Город, ул. Примерная, 1]<br>Ежедневно 09:00–21:00</p>
+    </div>
+    <div>
+      <h4>Мы в сети</h4>
+      <p>
+        <a href="#" target="_blank">Telegram</a> ·
+        <a href="#" target="_blank">VK</a> ·
+        <a href="#" target="_blank">WhatsApp</a> ·
+        <a href="#" target="_blank">Яндекс.Карты</a>
+      </p>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© [Год] [Название]. Все права защищены.</span>
+    <span>Имеются противопоказания. Необходима консультация специалиста.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Название] — [тип: фитнес-студия / студия растяжки] в [Город]</title>
+  <meta name="description" content="[Название] — [тип] в [Город]. [1–2 предложения о студии].">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+</head>
+<body x-data="{ menu:false, lightbox:null }">
+
+<!-- ========== NAV ========== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="#" class="logo">[Название]</a>
+
+    <nav class="nav__links" :class="{ 'is-open': menu }" @click="menu=false">
+      <a href="#services">Услуги</a>
+      <a href="#trainers">[Тренеры]</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#booking">Запись</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a href="tel:+70000000000" class="nav__phone">+7 (000) 000-00-00</a>
+      <a href="#booking" class="btn btn--sm">Записаться</a>
+      <button class="burger" @click="menu=!menu" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <span class="eyebrow">[Студия растяжки / Фитнес-клуб] в [Город]</span>
+      <h1>[Название] — [короткий цепляющий заголовок]</h1>
+      <p class="lead">[1–2 предложения: что вы даёте клиенту. Пример: «Помогаем сесть на шпагат за 3 месяца без боли и травм. Групповые и индивидуальные занятия для любого уровня».]</p>
+      <div class="hero__cta">
+        <a href="#booking" class="btn btn--lg">Записаться на пробное</a>
+        <a href="#services" class="btn btn--ghost btn--lg">Услуги и цены</a>
+      </div>
+      <ul class="hero__bullets">
+        <li>✓ [Преимущество 1]</li>
+        <li>✓ [Преимущество 2]</li>
+        <li>✓ [Преимущество 3]</li>
+      </ul>
+    </div>
+    <div class="hero__media">
+      <!-- Заменить на фото студии/зала -->
+      <div class="ph ph--hero">ФОТО: зал / студия</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ADVANTAGES ========== -->
+<section class="section">
+  <div class="container">
+    <div class="grid grid--3">
+      <div class="card">
+        <div class="card__icon">🏆</div>
+        <h3>Опытные [тренеры]</h3>
+        <p>[Сертифицированные специалисты, стаж от X лет.]</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">👥</div>
+        <h3>Небольшие группы</h3>
+        <p>[До 8 человек — каждому уделяем внимание.]</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">🗓</div>
+        <h3>Удобное расписание</h3>
+        <p>[Утренние, дневные и вечерние группы, 7 дней в неделю.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="section section--alt" id="services">
+  <div class="container">
+    <h2 class="section__title">Услуги и цены</h2>
+    <p class="section__sub">[Краткое пояснение: без скрытых платежей, первое занятие — бесплатно / пробное — X ₽.]</p>
+
+    <div class="grid grid--3">
+      <!-- Карточка услуги (повторить под каждую) -->
+      <div class="price">
+        <div class="price__name">[Название услуги]</div>
+        <div class="price__amount">[X ₽] <span>/ [занятие]</span></div>
+        <ul class="price__list">
+          <li>[Что входит 1]</li>
+          <li>[Что входит 2]</li>
+          <li>[Что входит 3]</li>
+        </ul>
+        <a href="#booking" class="btn btn--block">Записаться</a>
+      </div>
+
+      <div class="price price--featured">
+        <span class="price__badge">Хит</span>
+        <div class="price__name">[Абонемент 8 занятий]</div>
+        <div class="price__amount">[X ₽] <span>/ месяц</span></div>
+        <ul class="price__list">
+          <li>[Что входит 1]</li>
+          <li>[Что входит 2]</li>
+          <li>[Что входит 3]</li>
+        </ul>
+        <a href="#booking" class="btn btn--block">Записаться</a>
+      </div>
+
+      <div class="price">
+        <div class="price__name">[Индивидуальное занятие]</div>
+        <div class="price__amount">[X ₽] <span>/ занятие</span></div>
+        <ul class="price__list">
+          <li>[Что входит 1]</li>
+          <li>[Что входит 2]</li>
+          <li>[Что входит 3]</li>
+        </ul>
+        <a href="#booking" class="btn btn--block">Записаться</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRAINERS ========== -->
+<section class="section" id="trainers">
+  <div class="container">
+    <h2 class="section__title">[Тренеры / Мастера]</h2>
+    <p class="section__sub">[Команда, которой доверяют.]</p>
+
+    <div class="grid grid--3">
+      <div class="person">
+        <div class="ph ph--person">ФОТО</div>
+        <h3>[Имя]</h3>
+        <div class="person__role">[Специализация]</div>
+        <p>[1–2 предложения об опыте и подходе.]</p>
+      </div>
+      <div class="person">
+        <div class="ph ph--person">ФОТО</div>
+        <h3>[Имя]</h3>
+        <div class="person__role">[Специализация]</div>
+        <p>[1–2 предложения об опыте и подходе.]</p>
+      </div>
+      <div class="person">
+        <div class="ph ph--person">ФОТО</div>
+        <h3>[Имя]</h3>
+        <div class="person__role">[Специализация]</div>
+        <p>[1–2 предложения об опыте и подходе.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY ========== -->
+<section class="section section--alt" id="gallery">
+  <div class="container">
+    <h2 class="section__title">Галерея</h2>
+    <p class="section__sub">[Как у нас — изнутри.]</p>
+
+    <div class="gallery">
+      <div class="ph ph--g" @click="lightbox='ФОТО 1'">ФОТО 1</div>
+      <div class="ph ph--g" @click="lightbox='ФОТО 2'">ФОТО 2</div>
+      <div class="ph ph--g" @click="lightbox='ФОТО 3'">ФОТО 3</div>
+      <div class="ph ph--g" @click="lightbox='ФОТО 4'">ФОТО 4</div>
+      <div class="ph ph--g" @click="lightbox='ФОТО 5'">ФОТО 5</div>
+      <div class="ph ph--g" @click="lightbox='ФОТО 6'">ФОТО 6</div>
+    </div>
+  </div>
+
+  <!-- Лайтбокс -->
+  <div class="lightbox" x-show="lightbox" x-transition @click="lightbox=null" x-cloak>
+    <div class="lightbox__inner" @click.stop>
+      <span class="lightbox__text" x-text="lightbox"></span>
+      <small>Здесь будет фото в полном размере</small>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BOOKING ========== -->
+<section class="section" id="booking">
+  <div class="container booking">
+    <div class="booking__text">
+      <h2 class="section__title">Записаться</h2>
+      <p>[Оставьте заявку — перезвоним в течение 15 минут и подберём удобное время.]</p>
+
+      <div class="contacts">
+        <a href="tel:+70000000000" class="contact">📞 +7 (000) 000-00-00</a>
+        <a href="https://t.me/username" class="contact" target="_blank">✈️ Написать в Telegram</a>
+        <a href="https://wa.me/70000000000" class="contact" target="_blank">💬 Написать в WhatsApp</a>
+        <span class="contact contact--muted">📍 [Адрес: ул. Примерная, 1]</span>
+      </div>
+
+      <div class="map">
+        <!-- Вставить iframe из yandex.ru/map-constructor -->
+        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3AВСТАВЬ_ID&source=constructor"
+                width="100%" height="300" frameborder="0" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <form id="booking-form" class="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="ВСТАВЬ_КЛЮЧ_WEB3FORMS">
+      <input type="hidden" name="subject" value="Новая заявка с сайта [Название]">
+      <input type="hidden" name="from_name" value="[Название]">
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+
+      <label>
+        <span>Имя *</span>
+        <input type="text" name="name" required placeholder="Как к вам обращаться">
+      </label>
+
+      <label>
+        <span>Телефон *</span>
+        <input type="tel" name="phone" id="phone" required placeholder="+7 (___) ___-__-__">
+      </label>
+
+      <label>
+        <span>Что интересует</span>
+        <select name="service">
+          <option value="">— выберите —</option>
+          <option>[Услуга 1]</option>
+          <option>[Услуга 2]</option>
+          <option>[Абонемент]</option>
+          <option>[Индивидуально]</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Комментарий</span>
+        <textarea name="comment" rows="3" placeholder="Удобное время, вопросы"></textarea>
+      </label>
+
+      <button type="submit" class="btn btn--lg btn--block" id="submit-btn">Отправить заявку</button>
+      <div class="form__msg" id="form-msg" aria-live="polite"></div>
+      <small class="form__hint">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</small>
+    </form>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <div class="logo">[Название]</div>
+      <p class="muted">[Тип] в [Город]. [Год основания / короткий слоган].</p>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <p>+7 (000) 000-00-00<br>[Адрес]<br>[Часы работы]</p>
+    </div>
+    <div>
+      <h4>Мы в сети</h4>
+      <p>
+        <a href="#" target="_blank">VK</a> ·
+        <a href="#" target="_blank">Telegram</a> ·
+        <a href="#" target="_blank">WhatsApp</a>
+      </p>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© [Год] [Название]. Все права защищены.</span>
+    <span>[ИП/ООО, если есть]</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

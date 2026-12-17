@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Название] — барбершоп в [Город]</title>
+  <meta name="description" content="[Название] — барбершоп в [Город]. Стрижка, борода, комплекс. Запись онлайн.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+</head>
+<body x-data="{ menu:false, lightbox:null }">
+
+<!-- ========== NAV ========== -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="#" class="logo">[НАЗВАНИЕ]</a>
+
+    <nav class="nav__links" :class="{ 'is-open': menu }" @click="menu=false">
+      <a href="#services">Услуги</a>
+      <a href="#masters">Мастера</a>
+      <a href="#gallery">Работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#booking">Запись</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a href="tel:+70000000000" class="nav__phone">+7 (000) 000-00-00</a>
+      <a href="#booking" class="btn btn--sm">Записаться</a>
+      <button class="burger" @click="menu=!menu" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <span class="eyebrow">Барбершоп · [Город]</span>
+      <h1>[Название] —<br>стрижка, которая держит форму</h1>
+      <p class="lead">[Мужские стрижки, оформление бороды, бритьё. Опытные барберы, атмосфера, кофе. Запись за 30 секунд.]</p>
+      <div class="hero__cta">
+        <a href="#booking" class="btn btn--lg">Записаться онлайн</a>
+        <a href="#services" class="btn btn--ghost btn--lg">Прайс</a>
+      </div>
+      <ul class="hero__bullets">
+        <li>✓ [Барберы с опытом от X лет]</li>
+        <li>✓ [Запись за 30 секунд]</li>
+        <li>✓ [Работаем ежедневно 10:00–22:00]</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MARQUEE / STRIP ========== -->
+<div class="strip">
+  <div class="strip__inner">
+    <span>СТРИЖКА</span><span>•</span>
+    <span>БОРОДА</span><span>•</span>
+    <span>БРИТЬЁ</span><span>•</span>
+    <span>ДЕТСКАЯ</span><span>•</span>
+    <span>КОМПЛЕКС</span><span>•</span>
+  </div>
+</div>
+
+<!-- ========== SERVICES / PRICE ========== -->
+<section class="section" id="services">
+  <div class="container">
+    <h2 class="section__title">Услуги и цены</h2>
+    <p class="section__sub">Без скрытых доплат. Окончательная стоимость озвучивается до начала работы.</p>
+
+    <div class="price-list">
+      <div class="price-item">
+        <div class="price-item__info">
+          <h3>Мужская стрижка</h3>
+          <p>Классическая, фейд, текстурированная. Мытьё, укладка.</p>
+        </div>
+        <div class="price-item__amount">1 500 ₽</div>
+      </div>
+      <div class="price-item">
+        <div class="price-item__info">
+          <h3>Оформление бороды</h3>
+          <p>Контур, форма, триммер + бритва, масло.</p>
+        </div>
+        <div class="price-item__amount">1 000 ₽</div>
+      </div>
+      <div class="price-item price-item--hit">
+        <div class="price-item__info">
+          <h3>Стрижка + борода <span class="badge">Хит</span></h3>
+          <p>Полный образ за один визит. Скидка — 200 ₽.</p>
+        </div>
+        <div class="price-item__amount">2 300 ₽</div>
+      </div>
+      <div class="price-item">
+        <div class="price-item__info">
+          <h3>Бритьё головы</h3>
+          <p>Станок, горячее полотенце, уход.</p>
+        </div>
+        <div class="price-item__amount">1 200 ₽</div>
+      </div>
+      <div class="price-item">
+        <div class="price-item__info">
+          <h3>Детская стрижка (до 12 лет)</h3>
+          <p>Спокойно, аккуратно, с мультиком.</p>
+        </div>
+        <div class="price-item__amount">1 000 ₽</div>
+      </div>
+      <div class="price-item">
+        <div class="price-item__info">
+          <h3>Камуфляж седины</h3>
+          <p>Естественно, без эффекта «покрашено».</p>
+        </div>
+        <div class="price-item__amount">1 200 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MASTERS ========== -->
+<section class="section section--alt" id="masters">
+  <div class="container">
+    <h2 class="section__title">Мастера</h2>
+    <p class="section__sub">Каждый — с портфолио и опытом. Можешь записаться к конкретному.</p>
+
+    <div class="grid grid--3">
+      <div class="master">
+        <div class="ph ph--master">ФОТО</div>
+        <h3>[Имя]</h3>
+        <div class="master__role">Барбер · стаж [X лет]</div>
+        <p>[Специализация: классика, фейд, борода. Пара слов о стиле.]</p>
+      </div>
+      <div class="master">
+        <div class="ph ph--master">ФОТО</div>
+        <h3>[Имя]</h3>
+        <div class="master__role">Барбер · стаж [X лет]</div>
+        <p>[Специализация: текстура, современные стрижки.]</p>
+      </div>
+      <div class="master">
+        <div class="ph ph--master">ФОТО</div>
+        <h3>[Имя]</h3>
+        <div class="master__role">Барбер · стаж [X лет]</div>
+        <p>[Специализация: бритьё, уход за бородой.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY ========== -->
+<section class="section" id="gallery">
+  <div class="container">
+    <h2 class="section__title">Наши работы</h2>
+    <p class="section__sub">Реальные стрижки реальных клиентов. [Больше — в нашем Instagram/Telegram.]</p>
+
+    <div class="gallery">
+      <div class="ph ph--g" @click="lightbox='Работа 1'">ФОТО 1</div>
+      <div class="ph ph--g" @click="lightbox='Работа 2'">ФОТО 2</div>
+      <div class="ph ph--g" @click="lightbox='Работа 3'">ФОТО 3</div>
+      <div class="ph ph--g" @click="lightbox='Работа 4'">ФОТО 4</div>
+      <div class="ph ph--g" @click="lightbox='Работа 5'">ФОТО 5</div>
+      <div class="ph ph--g" @click="lightbox='Работа 6'">ФОТО 6</div>
+      <div class="ph ph--g" @click="lightbox='Работа 7'">ФОТО 7</div>
+      <div class="ph ph--g" @click="lightbox='Работа 8'">ФОТО 8</div>
+    </div>
+  </div>
+
+  <div class="lightbox" x-show="lightbox" x-transition @click="lightbox=null" x-cloak>
+    <div class="lightbox__inner" @click.stop>
+      <span class="lightbox__text" x-text="lightbox"></span>
+      <small>Здесь будет фото в полном размере</small>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REVIEWS ========== -->
+<section class="section section--alt" id="reviews">
+  <div class="container">
+    <h2 class="section__title">Отзывы клиентов</h2>
+    <p class="section__sub">[4.8 из 5 на Яндекс.Картах — 200+ отзывов.] Реальные люди, реальные стрижки.</p>
+
+    <div class="grid grid--3">
+      <div class="review">
+        <div class="review__stars">★★★★★</div>
+        <p class="review__text">«[Хожу второй год. Каждый раз выхожу довольным, стрижка держится месяц как свежая.]»</p>
+        <div class="review__author">— [Имя], [дата]</div>
+      </div>
+      <div class="review">
+        <div class="review__stars">★★★★★</div>
+        <p class="review__text">«[Атмосфера топ. Кофе, музыка, ребята знают своё дело. Записался онлайн — пришёл, сел в кресло.]»</p>
+        <div class="review__author">— [Имя], [дата]</div>
+      </div>
+      <div class="review">
+        <div class="review__stars">★★★★★</div>
+        <p class="review__text">«[Долго искал барбера, который поймёт, что я хочу. Здесь поняли с первого раза.]»</p>
+        <div class="review__author">— [Имя], [дата]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BOOKING ========== -->
+<section class="section" id="booking">
+  <div class="container booking">
+    <div class="booking__text">
+      <h2 class="section__title">Записаться</h2>
+      <p>Оставь заявку — перезвоним в течение 15 минут и подберём удобное время. Или напиши напрямую.</p>
+
+      <div class="contacts">
+        <a href="tel:+70000000000" class="contact">📞 +7 (000) 000-00-00</a>
+        <a href="https://t.me/username" class="contact" target="_blank">✈️ Написать в Telegram</a>
+        <a href="https://wa.me/70000000000" class="contact" target="_blank">💬 Написать в WhatsApp</a>
+        <span class="contact contact--muted">📍 [Город, ул. Примерная, 1]</span>
+        <span class="contact contact--muted">🕐 Ежедневно 10:00–22:00</span>
+      </div>
+
+      <div class="map">
+        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3AВСТАВЬ_ID&source=constructor"
+                width="100%" height="300" frameborder="0" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <form id="booking-form" class="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="ВСТАВЬ_КЛЮЧ_WEB3FORMS">
+      <input type="hidden" name="subject" value="Заявка с сайта [Название]">
+      <input type="hidden" name="from_name" value="[Название]">
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+
+      <label>
+        <span>Имя *</span>
+        <input type="text" name="name" required placeholder="Как к вам обращаться">
+      </label>
+
+      <label>
+        <span>Телефон *</span>
+        <input type="tel" name="phone" id="phone" required placeholder="+7 (___) ___-__-__">
+      </label>
+
+      <label>
+        <span>Услуга</span>
+        <select name="service">
+          <option value="">— выберите —</option>
+          <option>Стрижка</option>
+          <option>Борода</option>
+          <option>Стрижка + борода</option>
+          <option>Бритьё головы</option>
+          <option>Детская стрижка</option>
+          <option>Другое / уточню</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Мастер</span>
+        <select name="master">
+          <option value="">— неважно —</option>
+          <option>[Имя 1]</option>
+          <option>[Имя 2]</option>
+          <option>[Имя 3]</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Удобное время</span>
+        <input type="text" name="time" placeholder="Например: завтра после 18:00">
+      </label>
+
+      <button type="submit" class="btn btn--lg btn--block" id="submit-btn">Отправить заявку</button>
+      <div class="form__msg" id="form-msg" aria-live="polite"></div>
+      <small class="form__hint">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</small>
+    </form>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <div class="logo">[НАЗВАНИЕ]</div>
+      <p class="muted">[Барбершоп в Городе. Мужские стрижки, бороды, бритьё. С 20XX года.]</p>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <p>+7 (000) 000-00-00<br>[Город, ул. Примерная, 1]<br>Ежедневно 10:00–22:00</p>
+    </div>
+    <div>
+      <h4>Мы в сети</h4>
+      <p>
+        <a href="#" target="_blank">Instagram</a> ·
+        <a href="#" target="_blank">Telegram</a> ·
+        <a href="#" target="_blank">VK</a> ·
+        <a href="#" target="_blank">2ГИС</a>
+      </p>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© [Год] [Название]. Все права защищены.</span>
+    <span>[ИП/ООО, если есть]</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
