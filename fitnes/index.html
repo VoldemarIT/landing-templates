@@ -3,127 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Студия растяжки «Гибкость» — Санкт-Петербург</title>
-  <meta name="description" content="Студия растяжки «Гибкость» в СПб. Помогаем сесть на шпагат за 3 месяца без боли. Пробное занятие бесплатно.">
+  <title>[Название] — [тип: фитнес-студия / студия растяжки] в [Город]</title>
+  <meta name="description" content="[Название] — [тип] в [Город]. [1–2 предложения о студии].">
 
-  <!-- Open Graph — превью в соцсетях и Telegram -->
-  <meta property="og:title" content="Студия растяжки «Гибкость» — Санкт-Петербург">
-  <meta property="og:description" content="Сядь на шпагат за 3 месяца — без боли и травм. Первое занятие бесплатно.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&q=80">
-
-  <!-- Favicon (inline SVG) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23ff4d6d' width='100' height='100' rx='20'/><text x='50' y='72' font-size='64' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>Г</text></svg>">
-
-  <!-- Шрифт Manrope -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
 </head>
-<body x-data="{ menu: false, lightbox: null }">
+<body x-data="{ menu:false, lightbox:null }">
 
-<!-- NAV -->
+<!-- ========== NAV ========== -->
 <header class="nav">
   <div class="container nav__inner">
-    <a href="#" class="logo">Гибкость</a>
+    <a href="#" class="logo">[Название]</a>
+
     <nav class="nav__links" :class="{ 'is-open': menu }" @click="menu=false">
       <a href="#services">Услуги</a>
-      <a href="#trainers">Тренеры</a>
+      <a href="#trainers">[Тренеры]</a>
       <a href="#gallery">Галерея</a>
       <a href="#booking">Запись</a>
     </nav>
+
     <div class="nav__actions">
-      <a href="tel:+78123334455" class="nav__phone">+7 (812) 333-44-55</a>
+      <a href="tel:+70000000000" class="nav__phone">+7 (000) 000-00-00</a>
       <a href="#booking" class="btn btn--sm">Записаться</a>
       <button class="burger" @click="menu=!menu" aria-label="Меню">☰</button>
     </div>
   </div>
 </header>
 
-<!-- HERO -->
+<!-- ========== HERO ========== -->
 <section class="hero">
   <div class="container hero__inner">
     <div class="hero__text">
-      <span class="eyebrow">Студия растяжки в Санкт-Петербурге</span>
-      <h1>Сядь на шпагат за 3 месяца — без боли и травм</h1>
-      <p class="lead">Индивидуальный подход, опытные тренеры и уютная атмосфера. Первое пробное занятие — бесплатно.</p>
+      <span class="eyebrow">[Студия растяжки / Фитнес-клуб] в [Город]</span>
+      <h1>[Название] — [короткий цепляющий заголовок]</h1>
+      <p class="lead">[1–2 предложения: что вы даёте клиенту. Пример: «Помогаем сесть на шпагат за 3 месяца без боли и травм. Групповые и индивидуальные занятия для любого уровня».]</p>
       <div class="hero__cta">
         <a href="#booking" class="btn btn--lg">Записаться на пробное</a>
-        <a href="#services" class="btn btn--ghost btn--lg">Цены</a>
+        <a href="#services" class="btn btn--ghost btn--lg">Услуги и цены</a>
       </div>
       <ul class="hero__bullets">
-        <li>✓ Группы до 6 человек</li>
-        <li>✓ Занятия 7 дней в неделю</li>
-        <li>✓ Сертифицированные тренеры</li>
+        <li>✓ [Преимущество 1]</li>
+        <li>✓ [Преимущество 2]</li>
+        <li>✓ [Преимущество 3]</li>
       </ul>
     </div>
     <div class="hero__media">
-      <div class="ph ph--hero">ФОТО СТУДИИ</div>
+      <!-- Заменить на фото студии/зала -->
+      <div class="ph ph--hero">ФОТО: зал / студия</div>
     </div>
   </div>
 </section>
 
-<!-- ADVANTAGES -->
-<section class="section scroll-animate">
+<!-- ========== ADVANTAGES ========== -->
+<section class="section">
   <div class="container">
     <div class="grid grid--3">
       <div class="card">
         <div class="card__icon">🏆</div>
-        <h3>Опытные тренеры</h3>
-        <p>Сертифицированные специалисты со стажем от 5 лет.</p>
+        <h3>Опытные [тренеры]</h3>
+        <p>[Сертифицированные специалисты, стаж от X лет.]</p>
       </div>
       <div class="card">
         <div class="card__icon">👥</div>
         <h3>Небольшие группы</h3>
-        <p>До 6 человек — каждому уделяем максимум внимания.</p>
+        <p>[До 8 человек — каждому уделяем внимание.]</p>
       </div>
       <div class="card">
         <div class="card__icon">🗓</div>
         <h3>Удобное расписание</h3>
-        <p>Утренние, дневные и вечерние группы, без выходных.</p>
+        <p>[Утренние, дневные и вечерние группы, 7 дней в неделю.]</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="section section--alt scroll-animate" id="services">
+<!-- ========== SERVICES ========== -->
+<section class="section section--alt" id="services">
   <div class="container">
     <h2 class="section__title">Услуги и цены</h2>
-    <p class="section__sub">Все цены фиксированы, без скрытых платежей. Первое занятие — бесплатно.</p>
+    <p class="section__sub">[Краткое пояснение: без скрытых платежей, первое занятие — бесплатно / пробное — X ₽.]</p>
+
     <div class="grid grid--3">
+      <!-- Карточка услуги (повторить под каждую) -->
       <div class="price">
-        <div class="price__name">Групповое занятие</div>
-        <div class="price__amount">1 000 ₽ <span>/ занятие</span></div>
+        <div class="price__name">[Название услуги]</div>
+        <div class="price__amount">[X ₽] <span>/ [занятие]</span></div>
         <ul class="price__list">
-          <li>Растяжка всех групп мышц</li>
-          <li>Дыхательные практики</li>
-          <li>Подходит для новичков</li>
+          <li>[Что входит 1]</li>
+          <li>[Что входит 2]</li>
+          <li>[Что входит 3]</li>
         </ul>
         <a href="#booking" class="btn btn--block">Записаться</a>
       </div>
+
       <div class="price price--featured">
         <span class="price__badge">Хит</span>
-        <div class="price__name">Абонемент «8 занятий»</div>
-        <div class="price__amount">6 400 ₽ <span>/ месяц</span></div>
+        <div class="price__name">[Абонемент 8 занятий]</div>
+        <div class="price__amount">[X ₽] <span>/ месяц</span></div>
         <ul class="price__list">
-          <li>Экономия 20%</li>
-          <li>Заморозка на 14 дней</li>
-          <li>Доступ ко всем группам</li>
+          <li>[Что входит 1]</li>
+          <li>[Что входит 2]</li>
+          <li>[Что входит 3]</li>
         </ul>
         <a href="#booking" class="btn btn--block">Записаться</a>
       </div>
+
       <div class="price">
-        <div class="price__name">Индивидуальное занятие</div>
-        <div class="price__amount">2 500 ₽ <span>/ занятие</span></div>
+        <div class="price__name">[Индивидуальное занятие]</div>
+        <div class="price__amount">[X ₽] <span>/ занятие</span></div>
         <ul class="price__list">
-          <li>Персональная программа</li>
-          <li>Внимание тренера 100%</li>
-          <li>Удобное время</li>
+          <li>[Что входит 1]</li>
+          <li>[Что входит 2]</li>
+          <li>[Что входит 3]</li>
         </ul>
         <a href="#booking" class="btn btn--block">Записаться</a>
       </div>
@@ -131,105 +127,108 @@
   </div>
 </section>
 
-<!-- TRAINERS -->
-<section class="section scroll-animate" id="trainers">
+<!-- ========== TRAINERS ========== -->
+<section class="section" id="trainers">
   <div class="container">
-    <h2 class="section__title">Наши тренеры</h2>
-    <p class="section__sub">Команда профессионалов, которые помогут достичь цели.</p>
+    <h2 class="section__title">[Тренеры / Мастера]</h2>
+    <p class="section__sub">[Команда, которой доверяют.]</p>
+
     <div class="grid grid--3">
       <div class="person">
         <div class="ph ph--person">ФОТО</div>
-        <h3>Анна Смирнова</h3>
-        <div class="person__role">Инструктор по растяжке</div>
-        <p>Стаж 7 лет. Сертификат Yoga Alliance. Специализация — шпагат и гибкость спины.</p>
+        <h3>[Имя]</h3>
+        <div class="person__role">[Специализация]</div>
+        <p>[1–2 предложения об опыте и подходе.]</p>
       </div>
       <div class="person">
         <div class="ph ph--person">ФОТО</div>
-        <h3>Дмитрий Козлов</h3>
-        <div class="person__role">Тренер по стретчингу</div>
-        <p>Мастер спорта по гимнастике. Автор методики «Безопасная растяжка».</p>
+        <h3>[Имя]</h3>
+        <div class="person__role">[Специализация]</div>
+        <p>[1–2 предложения об опыте и подходе.]</p>
       </div>
       <div class="person">
         <div class="ph ph--person">ФОТО</div>
-        <h3>Елена Петрова</h3>
-        <div class="person__role">Инструктор по йоге и растяжке</div>
-        <p>Опыт 10 лет. Проводит занятия для начинающих и продвинутых.</p>
+        <h3>[Имя]</h3>
+        <div class="person__role">[Специализация]</div>
+        <p>[1–2 предложения об опыте и подходе.]</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- GALLERY -->
-<section class="section section--alt scroll-animate" id="gallery">
+<!-- ========== GALLERY ========== -->
+<section class="section section--alt" id="gallery">
   <div class="container">
     <h2 class="section__title">Галерея</h2>
-    <p class="section__sub">Посмотрите нашу студию изнутри.</p>
+    <p class="section__sub">[Как у нас — изнутри.]</p>
+
     <div class="gallery">
-      <div class="ph ph--g" @click="lightbox='Фото 1 (здесь будет полное изображение)'">ФОТО 1</div>
-      <div class="ph ph--g" @click="lightbox='Фото 2 (здесь будет полное изображение)'">ФОТО 2</div>
-      <div class="ph ph--g" @click="lightbox='Фото 3 (здесь будет полное изображение)'">ФОТО 3</div>
-      <div class="ph ph--g" @click="lightbox='Фото 4 (здесь будет полное изображение)'">ФОТО 4</div>
-      <div class="ph ph--g" @click="lightbox='Фото 5 (здесь будет полное изображение)'">ФОТО 5</div>
-      <div class="ph ph--g" @click="lightbox='Фото 6 (здесь будет полное изображение)'">ФОТО 6</div>
+      <div class="ph ph--g" @click="lightbox='ФОТО 1'">ФОТО 1</div>
+      <div class="ph ph--g" @click="lightbox='ФОТО 2'">ФОТО 2</div>
+      <div class="ph ph--g" @click="lightbox='ФОТО 3'">ФОТО 3</div>
+      <div class="ph ph--g" @click="lightbox='ФОТО 4'">ФОТО 4</div>
+      <div class="ph ph--g" @click="lightbox='ФОТО 5'">ФОТО 5</div>
+      <div class="ph ph--g" @click="lightbox='ФОТО 6'">ФОТО 6</div>
     </div>
   </div>
+
   <!-- Лайтбокс -->
-  <div class="lightbox" x-show="lightbox" x-transition.opacity @click="lightbox=null" x-cloak>
+  <div class="lightbox" x-show="lightbox" x-transition @click="lightbox=null" x-cloak>
     <div class="lightbox__inner" @click.stop>
-      <span style="color:#fff; font-size:24px; font-weight:700;" x-text="lightbox"></span>
+      <span class="lightbox__text" x-text="lightbox"></span>
+      <small>Здесь будет фото в полном размере</small>
     </div>
   </div>
 </section>
 
-<!-- BOOKING -->
-<section class="section scroll-animate" id="booking">
+<!-- ========== BOOKING ========== -->
+<section class="section" id="booking">
   <div class="container booking">
     <div class="booking__text">
-      <h2 class="section__title">Записаться на пробное</h2>
-      <p>Оставьте заявку — перезвоним в течение 15 минут и подберём удобное время. Первое занятие бесплатно.</p>
+      <h2 class="section__title">Записаться</h2>
+      <p>[Оставьте заявку — перезвоним в течение 15 минут и подберём удобное время.]</p>
+
       <div class="contacts">
-        <a href="tel:+78123334455" class="contact">📞 +7 (812) 333-44-55</a>
-        <a href="https://t.me/gibkost_spb" class="contact" target="_blank">✈️ Telegram</a>
-        <a href="https://wa.me/78123334455" class="contact" target="_blank">💬 WhatsApp</a>
-        <span class="contact contact--muted">📍 Невский пр., 100, Санкт-Петербург</span>
+        <a href="tel:+70000000000" class="contact">📞 +7 (000) 000-00-00</a>
+        <a href="https://t.me/username" class="contact" target="_blank">✈️ Написать в Telegram</a>
+        <a href="https://wa.me/70000000000" class="contact" target="_blank">💬 Написать в WhatsApp</a>
+        <span class="contact contact--muted">📍 [Адрес: ул. Примерная, 1]</span>
       </div>
+
       <div class="map">
-        <div class="ph" style="height:300px;">КАРТА (вставьте iframe)</div>
+        <!-- Вставить iframe из yandex.ru/map-constructor -->
+        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3AВСТАВЬ_ID&source=constructor"
+                width="100%" height="300" frameborder="0" loading="lazy"></iframe>
       </div>
     </div>
 
-    <!--
-      Форма отправляет POST на web3forms.com.
-      1. Зарегистрируйся на https://web3forms.com
-      2. Получи Access Key
-      3. Замени "ВАШ_КЛЮЧ_WEB3FORMS" ниже
-    -->
-    <form id="booking-form" class="form"
-          action="https://api.web3forms.com/submit"
-          method="POST" novalidate>
-      <input type="hidden" name="access_key" value="ВАШ_КЛЮЧ_WEB3FORMS">
-      <input type="hidden" name="subject" value="Новая заявка с лендинга">
-      <input type="hidden" name="from_name" value="Студия «Гибкость»">
+    <form id="booking-form" class="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="ВСТАВЬ_КЛЮЧ_WEB3FORMS">
+      <input type="hidden" name="subject" value="Новая заявка с сайта [Название]">
+      <input type="hidden" name="from_name" value="[Название]">
       <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
 
       <label>
         <span>Имя *</span>
         <input type="text" name="name" required placeholder="Как к вам обращаться">
       </label>
+
       <label>
         <span>Телефон *</span>
         <input type="tel" name="phone" id="phone" required placeholder="+7 (___) ___-__-__">
       </label>
+
       <label>
         <span>Что интересует</span>
         <select name="service">
           <option value="">— выберите —</option>
-          <option>Групповое занятие</option>
-          <option>Абонемент 8 занятий</option>
-          <option>Индивидуальное</option>
-          <option>Другое</option>
+          <option>[Услуга 1]</option>
+          <option>[Услуга 2]</option>
+          <option>[Абонемент]</option>
+          <option>[Индивидуально]</option>
         </select>
       </label>
+
       <label>
         <span>Комментарий</span>
         <textarea name="comment" rows="3" placeholder="Удобное время, вопросы"></textarea>
@@ -242,16 +241,16 @@
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ========== FOOTER ========== -->
 <footer class="footer">
   <div class="container footer__inner">
     <div>
-      <div class="logo">Гибкость</div>
-      <p class="muted">Студия растяжки в Санкт-Петербурге. Работаем с 2018 года.</p>
+      <div class="logo">[Название]</div>
+      <p class="muted">[Тип] в [Город]. [Год основания / короткий слоган].</p>
     </div>
     <div>
       <h4>Контакты</h4>
-      <p>+7 (812) 333-44-55<br>Невский пр., 100<br>Ежедневно 08:00–22:00</p>
+      <p>+7 (000) 000-00-00<br>[Адрес]<br>[Часы работы]</p>
     </div>
     <div>
       <h4>Мы в сети</h4>
@@ -263,14 +262,11 @@
     </div>
   </div>
   <div class="container footer__bottom">
-    <span>© 2026 Студия «Гибкость». Все права защищены.</span>
-    <span>ИП Смирнова А.И.</span>
+    <span>© [Год] [Название]. Все права защищены.</span>
+    <span>[ИП/ООО, если есть]</span>
   </div>
 </footer>
 
-<!-- Toast (управляется из JS, не Alpine) -->
-<div class="toast" id="toast" style="display: none;"></div>
-
-<script src="main.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
