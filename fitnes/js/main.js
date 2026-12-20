@@ -1,4 +1,23 @@
-// ============ ФОРМА ЗАЯВКИ ============
+// ============ STICKY NAV ============
+const nav = document.getElementById('nav');
+if (nav) {
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) nav.classList.add('is-scrolled');
+    else nav.classList.remove('is-scrolled');
+  }, { passive: true });
+}
+
+// ============ ПАРАЛЛАКС НА HERO ============
+const heroMedia = document.querySelector('.hero__media .ph');
+if (heroMedia) {
+  window.addEventListener('scroll', () => {
+    if (window.innerWidth < 768) return;
+    const y = window.scrollY;
+    heroMedia.style.transform = `translateY(${y * 0.15}px) scale(1.05)`;
+  }, { passive: true });
+}
+
+// ============ ФОРМА ============
 const form = document.getElementById('booking-form');
 const msg  = document.getElementById('form-msg');
 const btn  = document.getElementById('submit-btn');
@@ -20,12 +39,15 @@ form?.addEventListener('submit', async (e) => {
   btn.textContent = 'Отправляем…';
 
   try {
-    const res = await fetch(form.action, { method: 'POST', body: fd });
+    const res = await fetch(form.action || 'https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: fd
+    });
     const data = await res.json();
     if (data.success) {
       form.reset();
-      msg.textContent = 'Заявка отправлена! Перезвоним в течение 15 минут.';
-      msg.className = 'form__msg ok';
+      showToast('Заявка отправлена! Перезвоним в течение 15 минут.');
+      msg.textContent = '';
     } else {
       showErr('Не удалось отправить. Позвоните нам напрямую.');
     }
@@ -55,3 +77,58 @@ phoneInput?.addEventListener('input', () => {
   if (digits.length >= 10) out += '-' + digits.slice(9, 11);
   phoneInput.value = out;
 });
+
+// ============ TOAST ============
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.style.display = 'block';
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => {
+    toast.style.display = 'none';
+  }, 4000);
+}
+
+// ============ COUNT-UP ============
+function animateCount(el) {
+  const target = parseFloat(el.dataset.count);
+  if (isNaN(target)) return;
+  const duration = 1500;
+  const start = performance.now();
+  const isFloat = !Number.isInteger(target);
+
+  const step = (now) => {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const value = target * eased;
+    el.textContent = isFloat
+      ? value.toFixed(1).replace('.', ',')
+      : Math.floor(value).toLocaleString('ru-RU');
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCount(e.target);
+      countObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+// ============ STAGGER ============
+const staggerObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      staggerObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.stagger').forEach(el => staggerObserver.observe(el));
